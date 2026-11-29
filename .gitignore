@@ -1,18 +1,66 @@
-# Ignore IDE in the root directory
+# Private
+/docs/private-attachment
+.env
+.env.dev
+
+#### IDE
 .vs/
 .vscode/
+.idea/
 
-# DotNET project in the build root directories
-**/bin
-**/obj
+# Visual Studio
+Debug/
+Release/
+x64/
+x86/
 
-# Go ignore files
-*.exe
+# macOS
+.DS_Store
+Thumbs.db
 
-# Rust ignore files
-**/target
+# Eclipse
+.classpath
+.project
+.settings/
 
-# Secret files
-.env.config
-.env.secret
-*.env
+# IntelliJ project files
+*.iml
+
+#### Programming Language
+# Node.js
+node_modules/
+packages/
+
+# Rust
+target/
+dist/
+Cargo.lock
+
+# .NET
+bin/
+obj/
+*.user
+*.suo
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Java / Spring Boot
+*.class
+*.log
+*.ctxt
+hs_err_pid*
+.gradle/
+build/
+target/
+out/
+*.jar
+*.war
+*.ear
+*.nar
+!gradle/wrapper/gradle-wrapper.jar
+!.mvn/wrapper/maven-wrapper.jar
+server/Cargo.lock
