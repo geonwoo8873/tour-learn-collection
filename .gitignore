@@ -27,6 +27,9 @@ Thumbs.db
 *.iml
 
 #### Programming Language
+# Go
+*.exe
+
 # Node.js
 node_modules/
 packages/
