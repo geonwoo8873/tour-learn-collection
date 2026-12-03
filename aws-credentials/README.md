@@ -12,3 +12,5 @@
 [3. Elastic Coumputing Cloud / EC2](../aws-credentials/solutions-architect-associate/3-aws-elastic-coumputing-cloud.md)  
 [3-1. Elastic amazon machine image / AMI](../aws-credentials/solutions-architect-associate/3-1-aws-elastic-amazon-machine-image.md)  
 [3-2. elastic auto scaling / EC2 Auto Scaling](../aws-credentials/solutions-architect-associate/3-2-aws-elastic-auto-scaling.md)
+[4. Route53 network/ Route53](../aws-credentials/solutions-architect-associate/4-aws-route53-network.md)
+[5. Simple Storage Service](../aws-credentials/solutions-architect-associate/5-aws-s3-bucket-storage.md)
