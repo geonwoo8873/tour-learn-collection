@@ -79,6 +79,7 @@ initrd=\initrd.img WSL_ROOT_INIT=1 panic=-1 nr_cpus=16 hv_utils.timesync_implici
 ```
 
 > [!NOTE]
+> **학습 메모**  
 > * `/proc/cmdline`에서 필수로 `WSL_ENABLE_CRASH_DUMP=1`와 같은 Crash dump가 설정 되어 있는지 확인하면 나중 패닉에 빠지더라도 해결 하기 위한 접근을 도와줄 수 있는 유용한 정보라고 보고있고, 현재 예시는 WSL2 기준으로 보여주는 것이기 때문에 실제 가상화 머신에서 실행했을 때와 다르게 출력이 나오겠지만 궁극적인 목표는 (`wsl.exe`, `wslservice.exe`, `wslhost.exe`)와 같은 비정상적인 종료로 패닉오는 문제를 해결하기 위함으로 생각한다.  
 > * 결과에 파일로 내용을 저장해 확인하고자 하는 경우에 `>> : 기존 파일이 있더라도 내용을 덮어 쓰지 않고 새로운 줄에 추가` 혹은 `> : 덮어쓰기`를 통해서 저장 후에 본인 환경에서 확인하면 된다. 다만 Linux의 독립된 환경에서는 `mnt`가 기본적으로 되어 있지 않기 때문에 별도의 mnt를 활용하거나 확장 프로그램 통해서 저장하는 방법도 존재한다. 
 
@@ -95,6 +96,11 @@ initrd=\initrd.img WSL_ROOT_INIT=1 panic=-1 nr_cpus=16 hv_utils.timesync_implici
 > # CMD Result
 > Scanning /dev/mem for entry point.
 > Can't read memory from /dev/mem
+> ```
+> ```bash
+> # dmidecode 3.6
+> Scanning /dev/mem for entry point.
+> # No SMBIOS nor DMI entry point found, sorry.
 > ```
 
 ## 2.1 CPU 정보 확인
