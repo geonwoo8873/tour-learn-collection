@@ -106,3 +106,25 @@ docker context use default<or desktop-linux>
 ```bash
 sudo usermod -aG docker <username>
 ```
+### 6. 다른 PC에서의 도커 사용
+
+현재 작성자는 유휴 리소스 OS가 Ubuntu를 사용하여 작성하는 과정이다. 해당 OS외 별도의 다른 플랫품이라면 공식 문서를 참고하면 된다. 또한 1번 부터 4번 혹은 5번까지 진행이 완료 됐다면 네트워크 요청이 완료되는지도 확인이 필요하다.
+
+```bash
+# Input
+docker context create <별칭> "host=ssh:/사용자@IP주소"
+```
+
+```bash
+# Input
+docker context ls
+```
+
+```bash
+# Result
+PS C:\Windows\System32> docker context ls
+NAME            DESCRIPTION                               DOCKER ENDPOINT                             ERROR
+default         Current DOCKER_HOST based configuration   npipe:////./pipe/docker_engine
+desktop-linux   Docker Desktop                            npipe:////./pipe/dockerDesktopLinuxEngine
+homelab *                                                 ssh://geonwoo@***.***.**.*
+```
