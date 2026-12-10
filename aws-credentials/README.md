@@ -2,9 +2,16 @@
 
 # 1. WorkTree
 
+- CLF (`Cloud Practitioner`)
 - SAA (`Solution Architect Associate`)
 
-## 1.1 Solution Architect Associate
+## 1.1 Cloud Practitioner
+
+https://docs.aws.amazon.com/ko_kr/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02.html
+
+## 1.2 Solution Architect Associate
+
+https://docs.aws.amazon.com/ko_kr/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03.html
 
 [1. Service Introduction](../aws-credentials/solutions-architect-associate/1-aws-cloud-introduction.md)  
 [2. Identity Access Management / IAM](../aws-credentials/solutions-architect-associate/2-aws-iam-introduction.md)  
