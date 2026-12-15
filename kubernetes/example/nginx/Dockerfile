@@ -1,2 +1,3 @@
 FROM nginx:alpine
 
+USER 65351:65351

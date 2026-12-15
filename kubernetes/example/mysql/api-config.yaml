@@ -92,7 +92,7 @@ spec:
 
           limits:
             memory: "1Gi"
-            cpu: "1"
+            cpu: "500m"
         envFrom:
         - configMapRef:
             name: mysql-config
