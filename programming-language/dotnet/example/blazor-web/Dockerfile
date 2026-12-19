@@ -22,3 +22,5 @@ EXPOSE 5059
 
 CMD ["dotnet", "blazor-web.dll"]
 #-------------------------------[End of Multi-stage Build]----------------------------------
+
+# Terminal Dockerfile Build Target Command : docker build -t web:v1.0.0 . --target runtime
