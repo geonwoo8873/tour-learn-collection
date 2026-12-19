@@ -67,7 +67,26 @@ S3 액세스 포인트는 해당 버킷의 엔드포인트를 사용하여 데�
 
 S3에서는 AWS 데이터 센터 내의 여러 서버로 데이터를 복제함으로 고가용성을 구현한다. PUT 요청이 성공하면 데이터가 안전하게 저장되어, 성공적인 PUT 응답을 받은 후 시작된 모든 읽기는 PUT 요청에 의해 쓰여진 데이터를 반환한다.
 
+## 2.1 관련 서비스
+
+#### Amazon Elastic Compute Cloud (EC2)
+#### Amazon EMR
+#### AWS Transfer Family
+
+# 3. 액세스
+
+## 3.1 AWS Management Console
+
+Console은 S3 및 리소스를 관리하기 위한 웹 기반 사용자 인터페이스이다. 사용자는 AWS Management Console에 로그인한 후 S3를 선택하여 콘솔에 액세스할 수 있다.
+
+## 3.2 AWS Command Line Interface
+
+AWS 명령줄 도구를 통해 시스템 명령줄에서 명령을 실행하거나 스크립트를 빌드하여 AWS 작업을 수행할 수 있다. 광범위한 AWS 서비스의 명령을 제공하고 OS의 플랫품 모두 지원한다.
+
+## 3.3 AWS SDK [AWS Software Development Kit]
 
 
 
 ---
+
+# ETC. 참조
