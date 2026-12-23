@@ -1,4 +1,4 @@
-# AWS Elastic Computing Cloud
+# Elastic Computing Cloud [EC2]
 
 [1. Elastic Computing Cloud [EC2]](#1-elastic-computing-cloud-ec2)  
 [2. Amazon EC2 Type](#2-amazon-ec2-인스턴스-유형)
