@@ -57,19 +57,35 @@ VPC, VPN 연결 또는 Direct Connect 게이트웨이는 Transit Gateway 라우�
 
 ### 3.2 고객 게이트웨이
 
-고객 게이트웨이는 온프레미스 네트워크의 고객 게이트웨이 디바이스를 나타내는 AWS 에서 생성하는 리소스이다. 고객 게이트웨이를 생성할 때 디바이스에 대한 정보를 제공한다.
+고객 게이트웨이는 온프레미스 네트워크의 고객 게이트웨이 디바이스를 나타내는 AWS 에서 생성하는 리소스이다. 고객 게이트웨이를 생성할 때 디바이스에 대한 정보를 제공한다. Site-to-Site VPN 연결에서 Amazon VPC를 사용하려면 사용자 또는 네트워크 관리자가 원격 네트워크에서 고객 게이트웨이 디바이스 또는 애플리케이션도 함께 구성해야 한다. VPN 연결을 생성하면 사용자에게 필요한 구성 정보가 제공되며 일반적으로 네트워크 관리자가 이에 대한 구성을 수행하여 고객 게이트웨이 요구 사항 및 구성에 대한 부분은 `고객 게이트웨이 디바이스`를 참고하면 된다.
+
+### 3.3 IPv6 고객 게이트웨이
+
+IPv6 외부 터널 IP와 함게 사용할 고객 게이트웨이를 생성할 때 IPv4 주소 대신 지정하여 AWS 관리 콘솔 또는 CLI를 사용하여 생성할 수 있다. 또한 주소는 고객 게이트웨이 디바이스의 인터넷 라우팅이 가능한 유효한 주소여야 한다.
 
 ## 4. VPN 라우팅 옵션 [VPN Routing Option]
 
 AWS는 가상 프라이빗 게이트웨이의 라우팅 결정에 영향을 미치기 위해 특정 BGP 경로를 노출할 것을 권장한다. 디바이스 관련 명령에 대해서는 공급업체 설명을 참고하면 된다.
 
-여러 개의 VPN 연결을 생성할 대, 가상 프라이빗 게이트웨이는 고정으로 배정되는 경로 또는 BGP 경로 알림을 사용하여 알맞은 VPN 연결로 네트워크 트래픽을 보낸다. 라우팅은 VPN 연결의 구성 방식에 따라 다르기 때문에 가상 프라이빗 게이트웨이에 동일한 경로가 존재하는 경우에는 BGP에서 알려주는 경로보다 고정으로 배정된 경로가 우선시된다. BGP 광고를 사용하는 옵션을 선택하면 정적 라우팅을 지정할 수 없다.
+여러 개의 VPN 연결을 생성할 때, 가상 프라이빗 게이트웨이는 고정으로 배정되는 경로 또는 BGP 경로 알림을 사용하여 알맞은 VPN 연결로 네트워크 트래픽을 보낸다. 라우팅은 VPN 연결의 구성 방식에 따라 다르기 때문에 가상 프라이빗 게이트웨이에 동일한 경로가 존재하는 경우에는 BGP에서 알려주는 경로보다 고정으로 배정된 경로가 우선시된다. BGP 광고를 사용하는 옵션을 선택하면 정적 라우팅을 지정할 수 없다.
 
 ### 4.1 정적 및 동적 라우팅
 
+고객 게이트웨이 디바이스의 제조업체와 모델에 따라 라우팅 유형을 선택할 수 있으며, 고객 게이트웨이 디바이스에서 Border Gateway Protocol을 지원할 경우 VPN 연결을 구성할 대 동적 라우팅을 지정한다. BGP를 지원하지 않은 경우 디폴트로 정적 라우팅을 지정한다.
+
+BGP 광고를 지원하는 디바이스를 사용하는 경우 디바이스에서 BGP를 사용하여 해당 라우팅을 가상 프라이빗 게이트웨이에 광고하기 때문에 연결에 대한 정적 라우팅을 지정할 필요가 없지만, BGP 광고를 지원하지 않는 디바이스를 사용하는 경우 정적 라우팅을 선택하고, 가상 프라이빗 게이트웨이에 전달할 라우팅을 네트워크에 대해 입력해야 한다. BGP 프로토콜은 첫 번째 터널이 다운될 경우 두 번째 VPN 터널에 대한 장애 조치를 지원할 수 있는 강력한 라이브니스 탐지 검사를 제공하므로 가능하다면 BGP 지원 디바이스를 사용하는 것이 좋다.
+
+BGP를 지원하지 않는 디바이스는 상태 확인을 수행하여 필요할 경우 두 번째 터널로 장애 조치를 지원할 수 있다. 온프레미스 네트워크에서 VPN 연결로 트래픽을 라우팅하도록 고객 게이트웨이 디바이스를 구성해야 한다. 
+
 ### 4.2 라우팅 테이블 및 라우팅 우선 순위
 
+라우팅 테이블에 따라 VPC에서 네트워크 트래픽이 전달되는 위치가 결정된다. VPC 라우팅 테이블에서 원격 네트워크에 대한 경로를 추가하고 가상 프라이빗 게이트웨이를 대상으로 지정해야 하기 때문에 사용자의 원격 네트워크로 향하는 VPC의 트래픽이 가상 프라이빗 게이트웨이를 통해서, VPN 터널 중 하나를 따라 라우팅된다. 라우팅 테이블의 경로 전파가 자동으로 네트워크 경로를 테이블로 전파하도록 할 수 있다.
+
+
+
 ### 4.3 VPN 터널ㄹ 엔드포인트 업데이트 중 라우팅
+
+
 
 ### 4.4 IPv4 및 IPv4 트래픽
 
@@ -79,7 +95,6 @@ AWS는 가상 프라이빗 게이트웨이의 라우팅 결정에 영향을 미�
 
 AWS Client VPN은 온프레미스 네트워크의 AWS 리소스와 리소스에 안전하게 액세스할 수 있는 관리형 클라이언트 기반 VPN 서비스이다. OpenVPN 기반 VPN 클라이언트를 사용하여 어떤 위치에서든 제약없이 리소스에 액세스할 수 있다.
 
-
 ---
 
 # ETC.참조
@@ -88,6 +103,7 @@ AWS Client VPN은 온프레미스 네트워크의 AWS 리소스와 리소스에 
   - [Transit Gateway](https://docs.aws.amazon.com/ko_kr/vpc/latest/tgw/what-is-transit-gateway.html)
     - [Transit Gateway Workflow](https://docs.aws.amazon.com/ko_kr/vpc/latest/tgw/how-transit-gateways-work.html)
   - [Site-to-Site VPN Traffic](https://docs.aws.amazon.com/ko_kr/vpn/latest/s2svpn/ipv4-ipv6.html)
+  - [Routing Table](https://docs.aws.amazon.com/ko_kr/vpc/latest/userguide/VPC_Route_Tables.html)
   - [Customer Gateway Device](https://docs.aws.amazon.com/ko_kr/vpn/latest/s2svpn/your-cgw.html)
     - [Customer Gateway Option](https://docs.aws.amazon.com/ko_kr/vpn/latest/s2svpn/cgw-options.html)
 - [Client Virtual Private Network Offical Docs](https://docs.aws.amazon.com/ko_kr/vpn/latest/clientvpn-admin/what-is.html)
