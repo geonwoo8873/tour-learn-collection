@@ -1,7 +1,5 @@
 # Virtual Private Cloud [VPC]
 
-
-
 ---
 
 # ETC.참조
