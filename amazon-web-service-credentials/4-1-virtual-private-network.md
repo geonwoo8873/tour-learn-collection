@@ -43,11 +43,41 @@
 
 #### 라우팅 전파
 
+VPC, VPN 연결 또는 Direct Connect 게이트웨이는 Transit Gateway 라우팅 테이블에 라우팅을 비교적 동적으로 전파할 수 있다. Connect 연결을 사용하면 라우팅이 기본적으로 Transit Gateway 라우팅 테이블에 전파되고, VPC를 사용하는 경우 트래픽을 Transit Gateway로 보내려면 정적 라우팅을 생성해야 한다. 하지만 VPN을 연결을 사용하면 Border Gateway Protocol(`BGP`)을 사용해 Transit Gateway에서온프레미스 라우터로 라우팅이 전파되기에 Direct Connect 게이트웨이를 사용하면 허용된 접두사는 BGP를 사용해 온프레미스 라우터로 생성된다. 피어링 연결을 사욜하는 경우 피어링 연결을 바라보게 하여 라우팅 테이블에서 정적 라우팅을 만들어야 한다.
+
+## 3. VPN 고객 게이트웨이 [VPN Customer Gateway]
+
+![alt text](./img/aws-vpn-customer-gateway.png)
+
+### 3.1 고객 게이트웨이 디바이스
+
+고객 게이트웨이 디바이스는 VPN 연결을 위해 고객 측에 설치된 물리적 디바이스 또는 소프트웨어 애플리케이션이다. VPN 연결로 작업하도록 디바이스를 구성하고 기본적으로 고객 게이트웨이 디바이스는 트래픽을 생성하고 IKE(`Internet Ket Exchange`) 협상 프로세스를 시작하여 VPN 연결을 위한 터널을 표시해야 한다. 대신 AWS가 IKE 협상 프로세스를 시작해야 하는 것으로 지정하도록 연결을 구성할 수 있다.
+
+외부 터널 IP 주소에 IPv6를 사용하는 경우 고객 게이트웨이 디바이스는 IPv6 주소 지정을 지원하고 엔드포인트로 IPsec 터널을 설정할 수 있어야 한다.
+
+### 3.2 고객 게이트웨이
+
+고객 게이트웨이는 온프레미스 네트워크의 고객 게이트웨이 디바이스를 나타내는 AWS 에서 생성하는 리소스이다. 고객 게이트웨이를 생성할 때 디바이스에 대한 정보를 제공한다.
+
+## 4. VPN 라우팅 옵션 [VPN Routing Option]
+
+AWS는 가상 프라이빗 게이트웨이의 라우팅 결정에 영향을 미치기 위해 특정 BGP 경로를 노출할 것을 권장한다. 디바이스 관련 명령에 대해서는 공급업체 설명을 참고하면 된다.
+
+여러 개의 VPN 연결을 생성할 대, 가상 프라이빗 게이트웨이는 고정으로 배정되는 경로 또는 BGP 경로 알림을 사용하여 알맞은 VPN 연결로 네트워크 트래픽을 보낸다. 라우팅은 VPN 연결의 구성 방식에 따라 다르기 때문에 가상 프라이빗 게이트웨이에 동일한 경로가 존재하는 경우에는 BGP에서 알려주는 경로보다 고정으로 배정된 경로가 우선시된다. BGP 광고를 사용하는 옵션을 선택하면 정적 라우팅을 지정할 수 없다.
+
+### 4.1 정적 및 동적 라우팅
+
+### 4.2 라우팅 테이블 및 라우팅 우선 순위
+
+### 4.3 VPN 터널ㄹ 엔드포인트 업데이트 중 라우팅
+
+### 4.4 IPv4 및 IPv4 트래픽
+
 
 
 # Client Virtual Private Network [Client VPN]
 
-
+AWS Client VPN은 온프레미스 네트워크의 AWS 리소스와 리소스에 안전하게 액세스할 수 있는 관리형 클라이언트 기반 VPN 서비스이다. OpenVPN 기반 VPN 클라이언트를 사용하여 어떤 위치에서든 제약없이 리소스에 액세스할 수 있다.
 
 
 ---
@@ -56,5 +86,8 @@
 
 - [Virtual Private Network Offical Docs](https://docs.aws.amazon.com/ko_kr/vpn/latest/s2svpn/how_it_works.html)
   - [Transit Gateway](https://docs.aws.amazon.com/ko_kr/vpc/latest/tgw/what-is-transit-gateway.html)
+    - [Transit Gateway Workflow](https://docs.aws.amazon.com/ko_kr/vpc/latest/tgw/how-transit-gateways-work.html)
   - [Site-to-Site VPN Traffic](https://docs.aws.amazon.com/ko_kr/vpn/latest/s2svpn/ipv4-ipv6.html)
+  - [Customer Gateway Device](https://docs.aws.amazon.com/ko_kr/vpn/latest/s2svpn/your-cgw.html)
+    - [Customer Gateway Option](https://docs.aws.amazon.com/ko_kr/vpn/latest/s2svpn/cgw-options.html)
 - [Client Virtual Private Network Offical Docs](https://docs.aws.amazon.com/ko_kr/vpn/latest/clientvpn-admin/what-is.html)
